@@ -1,7 +1,8 @@
 const {
   getAllTasks,
   getTaskById,
-  createTask, // <-- Add this
+  createTask,
+  updateTask,
 } = require("../models/taskModel");
 
 // GET /api/tasks
@@ -64,8 +65,34 @@ const addTask = async (req, res) => {
   }
 };
 
+// PUT /api/tasks/:id
+const editTask = async (req, res) => {
+  try {
+    const updatedTask = await updateTask(req.params.id, req.body);
+
+    if (!updatedTask) {
+      return res.status(404).json({
+        success: false,
+        message: "Task not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Task updated successfully",
+      data: updatedTask,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   getTasks,
   getTask,
   addTask,
+  editTask,
 };
