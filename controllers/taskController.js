@@ -1,6 +1,7 @@
 const {
   getAllTasks,
   getTaskById,
+  createTask, // <-- Add this
 } = require("../models/taskModel");
 
 // GET /api/tasks
@@ -45,7 +46,26 @@ const getTask = async (req, res) => {
   }
 };
 
+// POST /api/tasks
+const addTask = async (req, res) => {
+  try {
+    const newTask = await createTask(req.body);
+
+    res.status(201).json({
+      success: true,
+      message: "Task created successfully",
+      data: newTask,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   getTasks,
   getTask,
+  addTask,
 };
