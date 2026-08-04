@@ -5,20 +5,22 @@ const {
   getTask,
   addTask,
   editTask,
+  removeTask,
 } = require("../controllers/taskController");
 
 const router = express.Router();
 
-// GET all tasks
+// Read
 router.get("/", getTasks);
-
-// GET task by ID
 router.get("/:id", getTask);
 
-// CREATE task
+// Create
 router.post("/", addTask);
 
-// UPDATE task
+// Update
 router.put("/:id", editTask);
+
+// Delete
+router.delete("/:id", removeTask);
 
 module.exports = router;

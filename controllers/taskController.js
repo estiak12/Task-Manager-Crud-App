@@ -3,6 +3,7 @@ const {
   getTaskById,
   createTask,
   updateTask,
+  deleteTask,
 } = require("../models/taskModel");
 
 // GET /api/tasks
@@ -90,9 +91,35 @@ const editTask = async (req, res) => {
   }
 };
 
+// DELETE /api/tasks/:id
+const removeTask = async (req, res) => {
+  try {
+    const deletedTask = await deleteTask(req.params.id);
+
+    if (!deletedTask) {
+      return res.status(404).json({
+        success: false,
+        message: "Task not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "Task deleted successfully",
+      data: deletedTask,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
 module.exports = {
   getTasks,
   getTask,
   addTask,
   editTask,
+  removeTask,
 };
